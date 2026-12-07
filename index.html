@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#050713" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Dos funciones, dos caminos, un destino: una declaración de amor escrita con matemáticas."
+    />
+    <title>♡</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <!-- Iluminación ambiental (su opacidad la gobierna el script) -->
+      <div class="ambient ambient--blue" aria-hidden="true"></div>
+      <div class="ambient ambient--pink" aria-hidden="true"></div>
+      <div class="ambient ambient--final" aria-hidden="true"></div>
+
+      <!-- Plano cartesiano, funciones, intersecciones y corazones -->
+      <canvas
+        id="plane"
+        role="img"
+        aria-label="Plano cartesiano nocturno con dos curvas, y = sin 10x en blanco y y = sin 11x en rosa, que se encuentran seis veces."
+      ></canvas>
+
+      <div class="vignette" aria-hidden="true"></div>
+
+      <!-- Mensaje final, integrado en el escenario -->
+      <section class="message" id="message" aria-live="polite">
+        <p class="message__text">
+          <span class="msg-part" id="msgA"
+            >No matter how different our <em class="k-destino">paths</em> may be or how many times it may seem that we drift apart,</span
+          >
+          <span class="msg-part" id="msgB"
+            >within an infinite universe of possibilities, our <em class="k-amor">coordinates</em> were
+            <em class="k-destino">destined</em>to meet.</span
+          >
+        </p>
+      </section>
+
+      <!-- Volver a comenzar: solo aparece al terminar -->
+      <button class="restart" id="restart" type="button" tabindex="-1">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M20 12a8 8 0 1 1-2.6-5.9" />
+          <path d="M20 4v4.5h-4.5" />
+        </svg>
+        <span>again</span>
+      </button>
+
+      <!-- Botón flotante de música -->
+      <button
+        class="music"
+        id="music"
+        type="button"
+        aria-label="Reproducir música"
+        aria-pressed="false"
+      >
+        <span class="music__waves" aria-hidden="true"></span>
+        <svg
+          class="music__note"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M9 18V5.5l10-2V16" />
+          <circle cx="6.5" cy="18" r="2.6" />
+          <circle cx="16.5" cy="16" r="2.6" />
+        </svg>
+        <span class="music__bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+      </button>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+      <audio id="song" data-src="22.mp3" preload="none" loop></audio>
+
+      <div class="safe-probe" id="safeProbe" aria-hidden="true"></div>
+    </main>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
